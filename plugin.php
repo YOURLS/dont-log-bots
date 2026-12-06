@@ -3,7 +3,7 @@
 Plugin Name: Don't Log Bots
 Plugin URI: https://github.com/YOURLS/dont-log-bots
 Description: Do not log some bots in stats
-Version: 1.3
+Version: 1.4
 Author: Ozh, Leo Colomb, Suguru Hirahara
 Author URI: http://yourls.org
 */
