@@ -247,10 +247,11 @@ yourls_add_filter( 'shunt_update_clicks', 'yp_dlb_skip_if_bot' );
 yourls_add_filter( 'shunt_log_redirect', 'yp_dlb_skip_if_bot' );
 
 // Skip if it's a bot
-function yp_dlb_skip_if_bot( $default = false ) {
-    // For a bot, return true: the shunt_* filter consumers short-circuit and skip the DB write.
-    // For anything else, return $default unchanged: since YOURLS 1.10.4 this is a sentinel value
-    // (see yourls_shunt_default()) and returning anything else - including false - short-circuits too.
-    // Returning $default also behaves correctly on older YOURLS, where the default is false.
-    return yp_dlb_is_bot() ? true : $default;
+function yp_dlb_skip_if_bot($shunt = false) {
+    if (yp_dlb_is_bot()) {
+        return true;
+    }
+    // functions using the two shunt_* filters will be short-circuited for any return value but the default passed in,
+    // *including false*, so preserve the default value if request doesn't appear to be from a bot
+    return $shunt;
 }
